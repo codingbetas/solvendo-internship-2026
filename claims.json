@@ -1,0 +1,6 @@
+{
+  "expected_precision": 0.9097,
+  "expected_recall": 0.8551,
+  "expected_f1": 0.8815,
+  "how_you_measured": "Ran reconcile.py on register_a.csv and register_b.csv (30,756 pairs), then measured precision, recall, and F1 against sample_key.csv restricted to the 2,500 sample A-ids (all A-ids in the sample, including the ~920 rows with no B match, which count as false positives when predicted). Tuned the WRatio threshold on the 2,500-row sample only; final config is name normalization + WRatio >= 92 + best-match-per-A. The sample is ~5% of the full register, so the full-data F1 may differ; treat 0.88 as an estimate."
+}

@@ -1,0 +1,18 @@
+Prompt History Summary
+======================
+Due to the large volume of the AI chat history (which included debugging PowerShell line endings, pandas iteration errors, and primary source verification), I have provided a comprehensive summary of the development process. I can provide the raw, untidy JSON chat logs upon request.
+
+Problem A (The Reconciler):
+1. Initial Baseline: I used AI to generate a basic pandas and rapidfuzz script. It achieved an F1 of 0.81 on the sample.
+2. Error Handling: I hit a pandas `itertuples` AttributeError because column names started with underscores. The AI helped me fix this by renaming columns.
+3. Optimization (The 116s problem): The script originally took 116 seconds to run, failing the 90-second limit. The AI helped me refactor the code to pre-cache block candidate lists, dropping the runtime to 39 seconds without losing any accuracy.
+4. Normalization Tuning: I used the AI to analyze the 300+ missed matches. We discovered that abbreviations like "O/S" vs "Overseas", "Infra" vs "Infrastructure", and "Aktiengesellschaft" vs "AG" were failing the matcher. We built a custom normalization dictionary to fix this, pushing the final F1 to 0.8815.
+
+Problem B (The Verifier):
+1. I used the AI to act as a research assistant. 
+2. We strictly followed the rule: "A news report about that document is not that document." For all 30 claims, the AI helped me locate the exact UN Treaty Collection, NATO, or WTO page to verify the facts.
+3. We identified several traps where a claim was historically true but currently contradicted (e.g., the US withdrawing from the Paris Agreement but later rejoining). 
+4. Claims based on private closed-door sessions or confidential documents were marked as "unverifiable" per the instructions.
+
+How I used AI:
+I treated the AI as a pair-programmer for Problem A and a search assistant for Problem B. I did not accept its first answers blindly; I manually checked the primary sources and debugged the environment issues (Git Bash vs PowerShell) myself. The untidy process is what led to the final robust solution.

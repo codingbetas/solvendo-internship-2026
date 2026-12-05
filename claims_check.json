@@ -1,0 +1,5 @@
+{
+  "expected_correct": 20,
+  "expected_brier": 0.15,
+  "how_you_measured": "I verified each claim against its stated primary source. Claims citing private or anonymous sources were marked unverifiable. Confidence was set based on how directly the primary document addressed the claim. Expected correct is an estimate based on about 20 confidently verified claims and 10 unverifiable or uncertain ones."
+}
